@@ -43,3 +43,20 @@ git clone https://github.com/rahulkumar/wispr-flow-clone.git
 cd wispr-clone
 
 
+## 🏗️ Architecture
+
+User
+ ↓
+React UI (Button click)
+ ↓
+Microphone (MediaRecorder)
+ ↓
+WebSocket Stream
+ ↓
+Deepgram Speech API
+ ↓
+Text Response
+ ↓
+React UI (Textarea)
+
+

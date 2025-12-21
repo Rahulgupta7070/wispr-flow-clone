@@ -13,11 +13,11 @@ function App() {
     try {
       setText("");
 
-      // 🎤 Get mic access
+      // Get mic access
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
 
-      // 🌐 Deepgram WebSocket
+      // Deepgram WebSocket
       const socket = new WebSocket(
         "wss://api.deepgram.com/v1/listen?model=nova-2&punctuate=true",
         ["token", import.meta.env.VITE_DEEPGRAM_API_KEY]
@@ -44,7 +44,7 @@ function App() {
         setRecording(true);
       };
 
-      // ✅ FINAL transcript only (NO DOUBLE TEXT)
+      //  FINAL transcript only (NO DOUBLE TEXT)
       socket.onmessage = (msg) => {
         const data = JSON.parse(msg.data);
 
